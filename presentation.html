@@ -1,0 +1,1666 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>7일간의 AI일주</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.css">
+<style>
+:root {
+  --bg: #f0ede5;
+  --purple: #1e0a6e;
+  --pmid: #4c1d95;
+  --plt: #ede9fd;
+  --pb: rgba(76, 29, 149, 0.18);
+  --line: rgba(30, 10, 110, 0.1);
+  --text: #140850;
+  --text2: #4a3a8a;
+  --text3: #9080c8;
+}
+.reveal {
+  font-family: "Noto Sans KR", "Inter", system-ui, sans-serif;
+  font-size: 24px;
+  background: var(--bg);
+}
+.reveal .slides > section {
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  position: absolute;
+  padding: 0;
+  box-sizing: border-box;
+  background: var(--bg);
+  color: var(--text);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+}
+.reveal h1,
+.reveal h2,
+.reveal h3 {
+  margin: 0;
+  text-transform: none;
+  line-height: 1;
+}
+.reveal p,
+.reveal ul,
+.reveal li {
+  margin: 0;
+  list-style: none;
+  padding: 0;
+}
+.si {
+  padding: 24px 48px 14px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.41em;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text3);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 7px;
+  margin-bottom: 12px;
+  flex-shrink: 0;
+}
+.meta .pn {
+  color: var(--purple);
+}
+.meta-right {
+  margin-left: auto;
+  color: var(--purple);
+  opacity: 0.48;
+  font-size: 0.9em;
+  letter-spacing: 0.14em;
+}
+.tc {
+  display: flex;
+  gap: 0;
+  flex: 1;
+  min-height: 0;
+}
+.vdiv {
+  width: 1px;
+  background: var(--line);
+  flex-shrink: 0;
+  margin: 0 40px;
+  align-self: stretch;
+}
+.cl {
+  flex: 0 0 42%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: 2%;
+  overflow: hidden;
+}
+.cr {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: 2%;
+  gap: 10px;
+  min-width: 0;
+}
+.disp {
+  font-size: 4.6em;
+  font-weight: 900;
+  line-height: 1.12;
+  color: var(--purple);
+  text-transform: uppercase;
+  letter-spacing: -0.055em;
+}
+.disp-rule {
+  height: 3px;
+  width: 40px;
+  background: var(--purple);
+  margin: 10px 0 8px;
+  flex-shrink: 0;
+}
+.disp-sub {
+  font-size: 0.65em;
+  color: var(--text2);
+  line-height: 1.72;
+}
+.disp-sub strong {
+  color: var(--purple);
+  font-weight: 700;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 12px;
+}
+.tag {
+  border: 1.5px solid var(--pb);
+  border-radius: 3px;
+  padding: 3px 9px;
+  font-size: 0.5em;
+  font-weight: 700;
+  color: var(--pmid);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.tag-f {
+  background: var(--pmid);
+  color: white;
+  border-color: var(--pmid);
+}
+.sec-head {
+  font-size: 0.46em;
+  font-weight: 700;
+  color: var(--purple);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.ilist {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.iitem {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.icircle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--plt);
+  border: 1.5px solid var(--pb);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 18px;
+  overflow: hidden;
+  margin-top: 2px;
+}
+.it-title {
+  font-size: 0.7em;
+  font-weight: 900;
+  color: var(--purple);
+  margin-bottom: 3px;
+}
+.it-desc {
+  font-size: 0.62em;
+  color: var(--text2);
+  line-height: 1.6;
+}
+.nwrap {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.nphoto {
+  width: 108px;
+  height: 136px;
+  border-radius: 8px;
+  object-fit: cover;
+  object-position: top center;
+  flex-shrink: 0;
+}
+.nph {
+  width: 108px;
+  height: 136px;
+  border-radius: 8px;
+  background: var(--plt);
+  border: 1.5px dashed var(--pb);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: var(--text3);
+  font-size: 0.54em;
+  text-align: center;
+  flex-shrink: 0;
+}
+.nq-text {
+  font-size: 0.76em;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.55;
+  margin-bottom: 6px;
+}
+.nq-text mark {
+  background: none;
+  color: var(--pmid);
+}
+.nq-name {
+  font-size: 0.66em;
+  font-weight: 800;
+  color: var(--purple);
+}
+.nq-role {
+  font-size: 0.58em;
+  color: var(--text2);
+}
+/* ── Numbered editorial cards ───────────────────── */
+.ncards {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  flex: 1;
+}
+.nc {
+  background: white;
+  border: 1px solid rgba(76,29,149,0.15);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.nc-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 8px 13px 7px;
+  border-bottom: 1px dashed rgba(76,29,149,0.13);
+}
+.nc-num {
+  font-size: 1.05em;
+  font-weight: 900;
+  color: var(--purple);
+  letter-spacing: -0.04em;
+}
+.nc-tag {
+  font-family: 'Courier New', monospace;
+  font-size: 0.43em;
+  color: var(--text3);
+}
+.nc-body {
+  padding: 8px 13px 9px;
+  font-size: 0.61em;
+  color: var(--text2);
+  line-height: 1.75;
+  flex: 1;
+}
+.nc-body strong { color: var(--purple); font-weight: 700; }
+.nc-body em { color: var(--pmid); font-style: normal; }
+/* Legacy dc cards (kept for potential reuse) */
+.dcards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+.dc {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 13px 16px;
+  font-size: 0.66em;
+  line-height: 1.75;
+  color: var(--text2);
+}
+.dc.bp {
+  border-left: 4px solid #0284c7;
+  background: rgba(2, 132, 199, 0.025);
+}
+.dc.ins {
+  border-left: 4px solid var(--pmid);
+  background: rgba(76, 29, 149, 0.025);
+}
+.dc.tip {
+  border-left: 4px solid #047857;
+  background: rgba(4, 120, 87, 0.025);
+}
+.dclbl {
+  display: inline-block;
+  font-size: 0.58em;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  margin-bottom: 5px;
+  padding: 2px 8px;
+  border-radius: 3px;
+}
+.bp .dclbl {
+  color: #0284c7;
+  background: rgba(2, 132, 199, 0.1);
+}
+.ins .dclbl {
+  color: var(--pmid);
+  background: rgba(76, 29, 149, 0.1);
+}
+.tip .dclbl {
+  color: #047857;
+  background: rgba(4, 120, 87, 0.1);
+}
+.dc strong {
+  color: var(--purple);
+  font-weight: 700;
+}
+.dc em {
+  color: var(--pmid);
+  font-style: normal;
+}
+/* ── Callout box ────────────────────────────────── */
+.callout {
+  background: rgba(76,29,149,0.05);
+  border: 1.5px solid var(--pb);
+  border-radius: 8px;
+  padding: 9px 12px;
+  margin-top: 14px;
+  flex-shrink: 0;
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+}
+.callout-ico {
+  width: 24px;
+  height: 24px;
+  background: var(--purple);
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 0.62em;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.callout-text {
+  font-size: 0.52em;
+  color: var(--text);
+  line-height: 1.65;
+  font-weight: 600;
+}
+/* ── Bottom info bar ────────────────────────────── */
+.btm {
+  border-top: 1px solid var(--line);
+  padding-top: 9px;
+  margin-top: 9px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  flex-shrink: 0;
+}
+.btm-checks {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.btm-item {
+  font-size: 0.44em;
+  color: var(--text2);
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+}
+.btm-item::before {
+  content: "✓";
+  color: var(--purple);
+  font-weight: 900;
+  flex-shrink: 0;
+}
+.btm-right {
+  background: var(--purple);
+  border-radius: 7px;
+  padding: 8px 13px;
+  min-width: 200px;
+  max-width: 244px;
+  flex-shrink: 0;
+}
+.btm-label {
+  font-size: 0.35em;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.48);
+  margin-bottom: 4px;
+}
+.btm-insight {
+  font-size: 0.45em;
+  font-weight: 700;
+  color: white;
+  line-height: 1.45;
+}
+/* ── Day section slides — editorial ── */
+.s-day {
+  justify-content: flex-end !important;
+  align-items: flex-start !important;
+  text-align: left !important;
+  background: var(--purple) !important;
+}
+.s-day .day-content {
+  padding: 0 80px 68px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.s-day .day-eyebrow {
+  display: block;
+  font-size: 0.75em;
+  font-weight: 600;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.75);
+  margin-bottom: 20px;
+  opacity: 0;
+  transition: opacity 0.4s ease 0.25s;
+}
+.s-day .day-title {
+  font-size: 5.2em;
+  font-weight: 900;
+  line-height: 0.88;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: -0.05em;
+  margin-bottom: 24px;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s cubic-bezier(0.16,1,0.3,1) 0.37s,
+              transform 0.6s cubic-bezier(0.16,1,0.3,1) 0.37s;
+}
+.s-day .day-line {
+  width: 100%;
+  height: 1px;
+  background: rgba(255,255,255,0.18);
+  margin-bottom: 20px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.65s cubic-bezier(0.16,1,0.3,1) 0.58s;
+}
+.s-day .day-sub {
+  font-size: 1.0em;
+  color: rgba(255,255,255,0.82);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  opacity: 0;
+  transition: opacity 0.4s ease 0.8s;
+}
+/* anim-in triggers stagger */
+.s-day.anim-in .day-eyebrow { opacity: 1; }
+.s-day.anim-in .day-title   { opacity: 1; transform: translateY(0); }
+.s-day.anim-in .day-line    { transform: scaleX(1); }
+.s-day.anim-in .day-sub     { opacity: 1; }
+
+/* ── Content slide entrance ── */
+.reveal .slides section:not(.s-day):not(.s-close) .meta {
+  opacity: 0; transform: translateY(-6px);
+  transition: opacity 0.35s ease 0.22s, transform 0.35s ease 0.22s;
+}
+.reveal .slides section:not(.s-day):not(.s-close).anim-in .meta {
+  opacity: 1; transform: none;
+}
+.reveal .slides section:not(.s-day):not(.s-close) .tc {
+  opacity: 0; transform: translateY(10px);
+  transition: opacity 0.5s ease 0.34s, transform 0.5s cubic-bezier(0.16,1,0.3,1) 0.34s;
+}
+.reveal .slides section:not(.s-day):not(.s-close).anim-in .tc {
+  opacity: 1; transform: none;
+}
+
+/* ── Closing slide entrance ── */
+.s-close .cl-eye { opacity: 0; transition: opacity 0.35s ease 0.22s; }
+.s-close .cl-h1  { opacity: 0; transform: translateY(16px); transition: opacity 0.55s ease 0.32s, transform 0.55s cubic-bezier(0.16,1,0.3,1) 0.32s; }
+.s-close .cl-rule { opacity: 0; transform: scaleX(0); transform-origin: center; transition: opacity 0.4s ease 0.52s, transform 0.4s ease 0.52s; }
+.s-close .cl-sub  { opacity: 0; transition: opacity 0.4s ease 0.65s; }
+.s-close.anim-in .cl-eye  { opacity: 1; }
+.s-close.anim-in .cl-h1   { opacity: 1; transform: none; }
+.s-close.anim-in .cl-rule { opacity: 1; transform: none; }
+.s-close.anim-in .cl-sub  { opacity: 1; }
+
+/* ── Closing slides ─────────────────────────────── */
+.s-close {
+  background: var(--purple) !important;
+  justify-content: center !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+.cl-eye {
+  font-size: 0.46em;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.35);
+  margin-bottom: 12px;
+}
+.cl-h1 {
+  font-size: 3.4em;
+  font-weight: 900;
+  line-height: 0.92;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: -0.05em;
+  margin-bottom: 24px;
+}
+.cl-rule {
+  height: 2px;
+  background: rgba(255, 255, 255, 0.15);
+  width: 80px;
+  margin: 0 auto 20px;
+}
+.cl-sub {
+  font-size: 0.72em;
+  color: rgba(255, 255, 255, 0.58);
+  max-width: 440px;
+  line-height: 1.7;
+}
+.cl-sub strong {
+  color: rgba(255, 255, 255, 0.92);
+}
+.reveal .progress {
+  height: 2px;
+  color: var(--purple);
+  background: var(--plt);
+}
+/* ── Minimal numbered editorial sections (PAGE 02 style) ── */
+.nss { display:flex; flex-direction:column; flex:1; min-height:0; overflow:visible; }
+.ns { flex:1; display:flex; flex-direction:column; padding-bottom:12px; border-bottom:1px solid var(--line); min-height:0; overflow:visible; }
+.ns:last-child { border-bottom:none; padding-bottom:0; }
+.ns + .ns { padding-top:12px; }
+.ns-hd { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px; }
+.ns-num { font-size:2em; font-weight:900; color:var(--purple); letter-spacing:-0.045em; line-height:1; }
+.ns-tag { font-family:'Courier New',monospace; font-size:0.42em; color:var(--text3); letter-spacing:0.02em; }
+.ns-rule { height:1px; background:var(--line); margin-bottom:8px; }
+.ns-title { font-size:0.78em; font-weight:800; color:var(--purple); letter-spacing:-0.015em; margin-bottom:5px; }
+.ns-body { font-size:0.61em; color:var(--text2); line-height:1.65; flex:1; }
+.ns-body strong { color:var(--purple); }
+.ns-body em { color:var(--pmid); font-style:normal; }
+.nss-2col { display:grid; grid-template-columns:1fr 1fr; flex:1; min-height:0; }
+.nss-2col .ns-2 { display:flex; flex-direction:column; }
+.nss-2col .ns-2:nth-child(-n+2) { padding-bottom:16px; border-bottom:1px solid var(--line); }
+.nss-2col .ns-2:nth-child(n+3) { padding-top:16px; }
+.nss-2col .ns-2:nth-child(odd) { padding-right:20px; border-right:1px solid var(--line); }
+.nss-2col .ns-2:nth-child(even) { padding-left:20px; }
+
+/* ── Q&A Page ── */
+.qa-big-title {
+  font-size: 3.6em;
+  font-weight: 900;
+  color: white;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-bottom: 28px;
+  flex-shrink: 0;
+}
+.s-qa {
+  background: #1e0a6e !important;
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 52px 80px !important;
+  box-sizing: border-box;
+}
+.qa-list {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+}
+.qa-item {
+  display: flex;
+  align-items: baseline;
+  gap: 32px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.qa-item:first-child {
+  border-top: 1px solid rgba(255,255,255,0.07);
+}
+.qa-num {
+  font-size: 0.38em;
+  font-weight: 900;
+  color: rgba(255,255,255,0.18);
+  letter-spacing: 0.1em;
+  flex-shrink: 0;
+  width: 2.8em;
+  font-family: 'Courier New', monospace;
+}
+.qa-text {
+  font-size: 0.58em;
+  color: rgba(255,255,255,0.88);
+  line-height: 1.45;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+</style>
+</head>
+<body style="background: #f0ede5">
+  <div class="reveal">
+    <div class="slides">
+      <!-- ══ 01. COVER ══════════════════════════════════════════ -->
+      <section>
+        <div class="si">
+          <div class="meta">
+            <span class="pn">PAGE 01 / 15</span><span style="color: var(--text3)">·</span>OPENING<span class="meta-right">7일간의 AI일주</span>
+          </div>
+          <div class="tc">
+            <div class="cl" style="justify-content: flex-end; padding-bottom: 4%;">
+              <div class="disp">7일간의<br>AI일주</div>
+              <div class="disp-rule" style="width: 100%; margin-top: 20px; margin-bottom: 14px;"></div>
+              <p style="font-size: 0.52em; font-weight: 700; color: var(--text2);">서진하 &nbsp;·&nbsp; <span style="color: var(--text3); font-weight: 500;">Microsoft</span></p>
+            </div>
+            <div class="vdiv"></div>
+            <div class="cr" style="justify-content: flex-end; padding-bottom: 4%; gap: 0;">
+              <div style="font-size: 0.34em; font-weight: 700; letter-spacing: 0.26em; text-transform: uppercase; color: var(--text3); margin-bottom: 18px;">Overview</div>
+              <div style="display: flex; flex-direction: column;">
+                <div style="display: flex; align-items: baseline; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line);">
+                  <span style="font-size: 0.54em; font-weight: 900; color: var(--purple); letter-spacing: -0.02em; width: 1.6em; flex-shrink: 0;">01</span>
+                  <span style="font-size: 0.62em; font-weight: 700; color: var(--text); flex: 1; white-space: nowrap; overflow: hidden;">Discovery</span>
+                  <span style="font-size: 0.54em; color: var(--text3); flex-shrink: 0; white-space: nowrap; padding-left: 12px;">목적 없는 AX는 허상이다</span>
+                </div>
+                <div style="display: flex; align-items: baseline; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line);">
+                  <span style="font-size: 0.54em; font-weight: 900; color: var(--purple); letter-spacing: -0.02em; width: 1.6em; flex-shrink: 0;">02</span>
+                  <span style="font-size: 0.62em; font-weight: 700; color: var(--text); flex: 1; white-space: nowrap; overflow: hidden;">Scoping</span>
+                  <span style="font-size: 0.54em; color: var(--text3); flex-shrink: 0; white-space: nowrap; padding-left: 12px;">명확한 경계 설정</span>
+                </div>
+                <div style="display: flex; align-items: baseline; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line);">
+                  <span style="font-size: 0.54em; font-weight: 900; color: var(--purple); letter-spacing: -0.02em; width: 1.6em; flex-shrink: 0;">03</span>
+                  <span style="font-size: 0.62em; font-weight: 700; color: var(--text); flex: 1; white-space: nowrap; overflow: hidden;">Infra</span>
+                  <span style="font-size: 0.54em; color: var(--text3); flex-shrink: 0; white-space: nowrap; padding-left: 12px;">유연하고 안전한 인프라</span>
+                </div>
+                <div style="display: flex; align-items: baseline; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line);">
+                  <span style="font-size: 0.54em; font-weight: 900; color: var(--purple); letter-spacing: -0.02em; width: 1.6em; flex-shrink: 0;">04</span>
+                  <span style="font-size: 0.62em; font-weight: 700; color: var(--text); flex: 1; white-space: nowrap; overflow: hidden;">Build</span>
+                  <span style="font-size: 0.54em; color: var(--text3); flex-shrink: 0; white-space: nowrap; padding-left: 12px;">딸깍의 함정</span>
+                </div>
+                <div style="display: flex; align-items: baseline; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line);">
+                  <span style="font-size: 0.54em; font-weight: 900; color: var(--purple); letter-spacing: -0.02em; width: 1.6em; flex-shrink: 0;">05</span>
+                  <span style="font-size: 0.62em; font-weight: 700; color: var(--text); flex: 1; white-space: nowrap; overflow: hidden;">User Experience</span>
+                  <span style="font-size: 0.54em; color: var(--text3); flex-shrink: 0; white-space: nowrap; padding-left: 12px;">인간, 최고의 컨텍스트</span>
+                </div>
+                <div style="display: flex; align-items: baseline; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line);">
+                  <span style="font-size: 0.54em; font-weight: 900; color: var(--purple); letter-spacing: -0.02em; width: 1.6em; flex-shrink: 0;">06</span>
+                  <span style="font-size: 0.62em; font-weight: 700; color: var(--text); flex: 1; white-space: nowrap; overflow: hidden;">Governance</span>
+                  <span style="font-size: 0.54em; color: var(--text3); flex-shrink: 0; white-space: nowrap; padding-left: 12px;">자율주행 시대의 AI 거버넌스</span>
+                </div>
+                <div style="display: flex; align-items: baseline; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+                  <span style="font-size: 0.54em; font-weight: 900; color: var(--purple); letter-spacing: -0.02em; width: 1.6em; flex-shrink: 0;">07</span>
+                  <span style="font-size: 0.62em; font-weight: 700; color: var(--text); flex: 1; white-space: nowrap; overflow: hidden;">Beyond FOMO</span>
+                  <span style="font-size: 0.54em; color: var(--text3); flex-shrink: 0; white-space: nowrap; padding-left: 12px;">기술의 종착점</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ 02. SELF-INTRODUCTION ════════════════════════════════ -->
+      <section>
+        <div class="si">
+          <div class="meta">
+            <span class="pn">PAGE 02 / 14</span><span style="color:var(--text3)">·</span>INTRO · 발표자 소개<span class="meta-right">7일간의 AI일주</span>
+          </div>
+          <div class="tc">
+            <div class="cl" style="padding-top:3%; justify-content:center;">
+              <div style="font-size:0.34em; font-weight:700; letter-spacing:0.26em; text-transform:uppercase; color:var(--text3); margin-bottom:14px;">Speaker</div>
+              <div style="font-size:2.2em; font-weight:900; color:var(--purple); letter-spacing:-0.03em; line-height:1.1;">서진하</div>
+              <div style="font-size:0.6em; color:var(--text2); margin-top:5px; font-weight:500;">Jinha Seo  ·  Microsoft</div>
+              <div style="height:2px; background:var(--pmid); width:36px; margin:22px 0;"></div>
+              <div style="display:flex; flex-direction:column; gap:20px;">
+                <div style="display:flex; gap:16px; align-items:flex-start;">
+                  <div style="font-size:1.6em; font-weight:900; color:var(--purple); opacity:0.18; letter-spacing:-0.04em; line-height:1; flex-shrink:0; width:1.4em;">01</div>
+                  <div>
+                    <div style="font-size:0.72em; font-weight:800; color:var(--purple); margin-bottom:4px;">AI + 보안</div>
+                    <div style="font-size:0.58em; color:var(--text2); line-height:1.65;">Azure AI &amp; 보안 솔루션을 실무에서 직접 다루며<br>기술과 신뢰의 접점을 탐구합니다.</div>
+                  </div>
+                </div>
+                <div style="display:flex; gap:16px; align-items:flex-start;">
+                  <div style="font-size:1.6em; font-weight:900; color:var(--purple); opacity:0.18; letter-spacing:-0.04em; line-height:1; flex-shrink:0; width:1.4em;">02</div>
+                  <div>
+                    <div style="font-size:0.72em; font-weight:800; color:var(--purple); margin-bottom:4px;">작은 조직부터 큰 조직까지</div>
+                    <div style="font-size:0.58em; color:var(--text2); line-height:1.65;">스타트업에서 대기업까지, 수백 개 조직의<br>AX 전환 현장을 옆에서 지켜봤습니다.</div>
+                  </div>
+                </div>
+                <div style="display:flex; gap:16px; align-items:flex-start;">
+                  <div style="font-size:1.6em; font-weight:900; color:var(--purple); opacity:0.18; letter-spacing:-0.04em; line-height:1; flex-shrink:0; width:1.4em;">03</div>
+                  <div>
+                    <div style="font-size:0.72em; font-weight:800; color:var(--purple); margin-bottom:4px;">실제 제품 빌더</div>
+                    <div style="font-size:0.58em; color:var(--text2); line-height:1.65;">직접 기획하고 만들며 배운 것들을<br>이 자리에서 나눕니다.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="vdiv"></div>
+            <div class="cr" style="padding-top:3%; justify-content:center; gap:0;">
+              <div style="font-size:0.34em; font-weight:700; letter-spacing:0.22em; text-transform:uppercase; color:var(--text3); margin-bottom:20px;">Career</div>
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <div style="display:flex; align-items:center; gap:14px; padding:13px 16px; background:white; border:1px solid rgba(76,29,149,0.12); border-radius:8px;">
+                  <svg width="22" height="22" viewBox="0 0 21 21" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;"><rect x="1" y="1" width="9" height="9" fill="#f25022"/><rect x="11" y="1" width="9" height="9" fill="#7fba00"/><rect x="1" y="11" width="9" height="9" fill="#00a4ef"/><rect x="11" y="11" width="9" height="9" fill="#ffb900"/></svg>
+                  <div style="font-size:0.66em; font-weight:800; color:var(--purple);">Microsoft <span style="font-size:0.78em; font-weight:500; color:var(--text3);">· 2022–현재</span></div>
+                </div>
+                <div style="display:flex; align-items:center; gap:14px; padding:13px 16px; background:white; border:1px solid rgba(76,29,149,0.12); border-radius:8px;">
+                  <div style="width:22px; height:22px; border-radius:4px; background:#FF9900; display:flex; align-items:center; justify-content:center; font-size:7px; font-weight:900; color:white; flex-shrink:0;">AWS</div>
+                  <div style="font-size:0.66em; font-weight:800; color:var(--purple);">Amazon Web Services <span style="font-size:0.78em; font-weight:500; color:var(--text3);">· 2021</span></div>
+                </div>
+                <div style="display:flex; align-items:center; gap:14px; padding:13px 16px; background:white; border:1px solid rgba(76,29,149,0.12); border-radius:8px;">
+                  <div style="width:22px; height:22px; border-radius:4px; background:var(--purple); display:flex; align-items:center; justify-content:center; font-size:7px; font-weight:900; color:white; flex-shrink:0;">NEO</div>
+                  <div style="font-size:0.66em; font-weight:800; color:var(--purple);">Neosapience <span style="font-size:0.78em; font-weight:500; color:var(--text3);">· 2021–2022</span></div>
+                </div>
+                <div style="display:flex; align-items:center; gap:14px; padding:13px 16px; background:white; border:1px solid rgba(76,29,149,0.12); border-radius:8px;">
+                  <div style="width:22px; height:22px; border-radius:4px; background:#e8460a; display:flex; align-items:center; justify-content:center; font-size:7px; font-weight:900; color:white; flex-shrink:0;">SPA</div>
+                  <div style="font-size:0.66em; font-weight:800; color:var(--purple);">팀스파르타 <span style="font-size:0.78em; font-weight:500; color:var(--text3);">· 2022</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ 03. OPENING — 인류 본능 ══════════════════════════════ -->
+      <section>
+        <div class="si">
+          <div class="meta">
+            <span class="pn">PAGE 03 / 14</span><span style="color:var(--text3)">·</span>OPENING · AI와 인류 본능<span class="meta-right">7일간의 AI일주</span>
+          </div>
+          <div class="tc">
+            <div class="cl">
+              <div class="disp" style="font-size:2.2em">AI<br>인류 본능의<br>집약체</div>
+              <div class="disp-rule"></div>
+              <div style="margin-top:24px; flex-shrink:0; position:relative; padding-top:8px;">
+                <div style="position:absolute; top:-14px; left:-3px; font-family:'Georgia',serif; font-size:3.6em; color:rgba(76,29,149,0.07); line-height:1; user-select:none;">"</div>
+                <p style="font-size:0.59em; color:var(--text); line-height:1.76; margin:0; font-weight:500; letter-spacing:-0.01em; position:relative;">기술은 인류의 연장선이며, AI는 우리가 세상을 더 깊이 이해하고 분류하기 위해 수천 년간 갈고닦은 도구의 정점이다.</p>
+                <div style="display:flex; align-items:center; gap:11px; margin-top:15px;">
+                  <div style="width:22px; height:1.5px; background:var(--pmid); flex-shrink:0;"></div>
+                  <div>
+                    <div style="font-size:0.53em; font-weight:800; color:var(--purple);">케빈 켈리 &nbsp;Kevin Kelly</div>
+                    <div style="font-size:0.43em; color:var(--text3); margin-top:2px; letter-spacing:0.06em; text-transform:uppercase;">Wired 공동 창간자</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="vdiv"></div>
+            <div class="cr" style="gap:0;">
+              <div style="flex:1; display:flex; flex-direction:column; padding-bottom:24px; border-bottom:1px solid var(--line);">
+                <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:12px;">
+                  <span style="font-size:2.5em; font-weight:900; color:var(--purple); letter-spacing:-0.045em; line-height:1;">01</span>
+                  <span style="font-family:'Courier New',monospace; font-size:0.42em; color:var(--text3); letter-spacing:0.02em;">/govern</span>
+                </div>
+                <div style="height:1px; background:var(--line); margin-bottom:14px;"></div>
+                <div style="font-size:0.82em; font-weight:800; color:var(--purple); letter-spacing:-0.015em; margin-bottom:9px;">Govern — 질서와 통제 대한 갈망</div>
+                <div style="font-size:0.63em; color:var(--text2); line-height:1.75;">혼돈(Chaos) 속에서 패턴을 찾아내고 이를 데이터화하여 <br>체계화하고 통제하려는 본능</div>
+              </div>
+              <div style="flex:1; display:flex; flex-direction:column; padding-top:24px; padding-bottom:20px; border-bottom:1px solid var(--line);">
+                <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:12px;">
+                  <span style="font-size:2.5em; font-weight:900; color:var(--purple); letter-spacing:-0.045em; line-height:1;">02</span>
+                  <span style="font-family:'Courier New',monospace; font-size:0.42em; color:var(--text3); letter-spacing:0.02em;">/rest</span>
+                </div>
+                <div style="height:1px; background:var(--line); margin-bottom:14px;"></div>
+                <div style="font-size:0.82em; font-weight:800; color:var(--purple); letter-spacing:-0.015em; margin-bottom:9px;">Rest — 노동으로부터의 해방</div>
+                <div style="font-size:0.63em; color:var(--text2); line-height:1.75;">생존을 위한 단순 반복 노동에서 벗어난 휴식, <br> 더 가치 있고 창조적인 영역으로 나아가려는 본능</div>
+              </div>
+              <div style="padding-top:14px;">
+                <div style="font-size:0.42em; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--text3); margin-bottom:13px;">AI 역사 타임라인</div>
+                <div style="position:relative;">
+                  <div style="position:absolute; top:4px; left:4px; right:4px; height:1.5px; background:linear-gradient(to right, rgba(76,29,149,0.15), var(--pmid));"></div>
+                  <div style="display:flex; justify-content:space-between; position:relative; z-index:1;">
+                    <div style="display:flex; flex-direction:column; align-items:center; gap:5px;">
+                      <div style="width:9px; height:9px; border-radius:50%; background:var(--bg); border:2px solid var(--text3);"></div>
+                      <div style="font-size:0.42em; font-weight:800; color:var(--text3);">1950</div>
+                      <div style="font-size:0.36em; color:var(--text3); text-align:center; line-height:1.35; width:42px;">튜링<br>테스트</div>
+                    </div>
+                    <div style="display:flex; flex-direction:column; align-items:center; gap:5px;">
+                      <div style="width:9px; height:9px; border-radius:50%; background:var(--bg); border:2px solid var(--text3);"></div>
+                      <div style="font-size:0.42em; font-weight:800; color:var(--text3);">1986</div>
+                      <div style="font-size:0.36em; color:var(--text3); text-align:center; line-height:1.35; width:42px;">딥러닝<br>기초</div>
+                    </div>
+                    <div style="display:flex; flex-direction:column; align-items:center; gap:5px;">
+                      <div style="width:9px; height:9px; border-radius:50%; background:var(--bg); border:2px solid var(--text3);"></div>
+                      <div style="font-size:0.42em; font-weight:800; color:var(--text3);">2012</div>
+                      <div style="font-size:0.36em; color:var(--text3); text-align:center; line-height:1.35; width:42px;">Alex<br>Net</div>
+                    </div>
+                    <div style="display:flex; flex-direction:column; align-items:center; gap:5px;">
+                      <div style="width:9px; height:9px; border-radius:50%; background:var(--bg); border:2px solid var(--pmid);"></div>
+                      <div style="font-size:0.42em; font-weight:800; color:var(--pmid);">2017</div>
+                      <div style="font-size:0.36em; color:var(--text3); text-align:center; line-height:1.35; width:46px;">Trans-<br>former</div>
+                    </div>
+                    <div style="display:flex; flex-direction:column; align-items:center; gap:5px;">
+                      <div style="width:9px; height:9px; border-radius:50%; background:var(--pmid);"></div>
+                      <div style="font-size:0.42em; font-weight:800; color:var(--pmid);">2022</div>
+                      <div style="font-size:0.36em; color:var(--text3); text-align:center; line-height:1.35; width:42px;">Chat<br>GPT</div>
+                    </div>
+                    <div style="display:flex; flex-direction:column; align-items:center; gap:5px;">
+                      <div style="width:11px; height:11px; border-radius:50%; background:var(--purple); box-shadow:0 0 0 3px rgba(76,29,149,0.18); margin:-1px;"></div>
+                      <div style="font-size:0.42em; font-weight:800; color:var(--purple);">NOW</div>
+                      <div style="font-size:0.36em; color:var(--purple); font-weight:700; text-align:center; line-height:1.35; width:42px;">AGI<br>시대</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+<!-- ══ DAY 1 SECTION TITLE ════════════════════════════════ -->
+<section class="s-day">
+  <div class="day-content">
+    <div class="day-eyebrow">DAY 1</div>
+    <div class="day-title">DISCOVERY</div>
+    <div class="day-line"></div>
+    <p class="day-sub">목적 없는 AX는 허상이다</p>
+    </div>
+</section>
+
+<!-- ══ 03. DAY 1 — NADELLA ════════════════════════════════ -->
+      <section>
+        <div class="si">
+          <div class="meta">
+            <span class="pn">PAGE 03 / 15</span><span style="color: var(--text3)">·</span>DAY 1 — DISCOVERY · 목적 없는 AX는 허상이다<span class="meta-right">7일간의 AI일주</span>
+          </div>
+          <div class="tc">
+            <div class="cl">
+              <div class="disp" style="font-size:2.8em">GOAL<br />OVER<br />AI</div>
+              <div class="disp-rule"></div>
+              <div style="margin-top:24px; flex-shrink:0; position:relative; padding-top:8px;">
+                <div style="position:absolute; top:-14px; left:-3px; font-family:'Georgia',serif; font-size:3.6em; color:rgba(76,29,149,0.07); line-height:1; user-select:none;">"</div>
+                <p style="font-size:0.59em; color:var(--text); line-height:1.76; margin:0; font-weight:500; letter-spacing:-0.01em; position:relative;">AI의 가치는 사용량이 아니라, <br>비즈니스 결과(Outcome)로 증명된다.</p>
+                <div style="display:flex; align-items:center; gap:11px; margin-top:15px;">
+                  <div style="width:22px; height:1.5px; background:var(--pmid); flex-shrink:0;"></div>
+                  <div>
+                    <div style="font-size:0.53em; font-weight:800; color:var(--purple);">Satya Nadella</div>
+                    <div style="font-size:0.43em; color:var(--text3); margin-top:2px; letter-spacing:0.06em; text-transform:uppercase;">CEO, Microsoft</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="vdiv"></div>
+            <div class="cr">
+              <div class="nss">
+                <div class="ns">
+                  <div class="ns-hd"><span class="ns-num">01</span><span class="ns-tag"></span></div>
+                  <div class="ns-rule"></div>
+                  <div class="ns-title">AI 도입률은 쓰레기 지표</div>
+                  <div class="ns-body">AI를 얼마나 잘쓰는지가 아니라, <strong>문제를 풀었는지</strong>가 중요하다</div>
+                </div>
+                <div class="ns">
+                  <div class="ns-hd"><span class="ns-num">02</span><span class="ns-tag"></span></div>
+                  <div class="ns-rule"></div>
+                  <div class="ns-title">Faster Mess</div>
+                  <div class="ns-body">목적 없는 AX는 엉뚱한 방향으로 전력 질주하는 제트 엔진과 같다 <br> </div>
+                </div>
+                <div class="ns">
+                  <div class="ns-hd"><span class="ns-num">03</span><span class="ns-tag"></span></div>
+                  <div class="ns-rule"></div>
+                  <div class="ns-title">화려한 드리블은 골이 아니다</div>
+                  <div class="ns-body">실행 전  <strong>목표 정의</strong>에 대부분의 에너지를 쏟아라</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+<!-- ══ DAY 2 SECTION TITLE ════════════════════════════════ -->
+<section class="s-day">
+  <div class="day-content">
+    <div class="day-eyebrow">DAY 2</div>
+    <div class="day-title">SCOPING</div>
+    <div class="day-line"></div>
+    <p class="day-sub">명확한 경계 설정</p>
+    </div>
+</section>
+
+<!-- ══ 04. DAY 2 ══════════════════════════════════════════ -->
+      <section>
+        <div class="si">
+          <div class="meta">
+            <span class="pn">PAGE 04 / 15</span><span style="color: var(--text3)">·</span>DAY 2 — SCOPING · 명확한 경계 설정<span class="meta-right">7일간의 AI일주</span>
+          </div>
+          <div class="tc">
+            <div class="cl">
+              <div class="disp">SCOPE<br />THE<br />REAL</div>
+              <div class="disp-rule"></div>
+              <p class="disp-sub">선택과 집중</p>
+            </div>
+            <div class="vdiv"></div>
+            <div class="cr">
+              <div class="nss">
+                <div class="ns">
+                  <div class="ns-hd"><span class="ns-num">01</span><span class="ns-tag">/best-practice</span></div>
+                  <div class="ns-rule"></div>
+                  <div class="ns-title">병목에 집중하라</div>
+                  <div class="ns-body">전체 프로세스에 AI를 쏟아붓지 마라. <strong>중요한 정체 구간</strong>에 집중하라.</div>
+                </div>
+                <div class="ns">
+                  <div class="ns-hd"><span class="ns-num">02</span><span class="ns-tag">/insight</span></div>
+                  <div class="ns-rule"></div>
+                  <div class="ns-body">
+                    <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:11px;">
+                      <div style="display:flex;align-items:center;gap:8px;">
+                        <span style="font-size:0.82em;font-weight:800;color:#b91c1c;width:2.2em;flex-shrink:0;">하수</span>
+                        <div style="display:flex;align-items:center;gap:3px;flex:1;">
+                          <div style="flex:1;height:18px;background:rgba(185,28,28,0.11);border:1.5px solid rgba(185,28,28,0.3);border-radius:2px;display:flex;align-items:center;justify-content:center;"><span style="font-size:9px;font-weight:800;color:#b91c1c;">AI</span></div>
+                          <div style="width:5px;height:1px;background:rgba(185,28,28,0.18);"></div>
+                          <div style="flex:1;height:18px;background:rgba(185,28,28,0.11);border:1.5px solid rgba(185,28,28,0.3);border-radius:2px;display:flex;align-items:center;justify-content:center;"><span style="font-size:9px;font-weight:800;color:#b91c1c;">AI</span></div>
+                          <div style="width:5px;height:1px;background:rgba(185,28,28,0.18);"></div>
+                          <div style="flex:1;height:18px;background:rgba(185,28,28,0.11);border:1.5px solid rgba(185,28,28,0.3);border-radius:2px;display:flex;align-items:center;justify-content:center;"><span style="font-size:9px;font-weight:800;color:#b91c1c;">AI</span></div>
+                          <div style="width:5px;height:1px;background:rgba(185,28,28,0.18);"></div>
+                          <div style="flex:1;height:18px;background:rgba(185,28,28,0.11);border:1.5px solid rgba(185,28,28,0.3);border-radius:2px;display:flex;align-items:center;justify-content:center;"><span style="font-size:9px;font-weight:800;color:#b91c1c;">AI</span></div>
+                          <div style="width:5px;height:1px;background:rgba(185,28,28,0.18);"></div>
+                          <div style="flex:1;height:18px;background:rgba(185,28,28,0.11);border:1.5px solid rgba(185,28,28,0.3);border-radius:2px;display:flex;align-items:center;justify-content:center;"><span style="font-size:9px;font-weight:800;color:#b91c1c;">AI</span></div>
+                        </div>
+                        <span style="font-size:0.75em;color:#b91c1c;flex-shrink:0;font-weight:700;">→ 꼬임</span>
+                      </div>
+                      <div style="display:flex;align-items:center;gap:8px;">
+                        <span style="font-size:0.82em;font-weight:800;color:var(--purple);width:2.2em;flex-shrink:0;">고수</span>
+                        <div style="display:flex;align-items:center;gap:3px;flex:1;">
+                          <div style="flex:1;height:16px;background:var(--plt);border:1.5px solid var(--pb);border-radius:2px;"></div>
+                          <div style="width:5px;height:1px;background:var(--line);"></div>
+                          <div style="flex:1;height:16px;background:var(--plt);border:1.5px solid var(--pb);border-radius:2px;"></div>
+                          <div style="width:5px;height:1px;background:var(--line);"></div>
+                          <div style="flex:1.3;height:22px;background:var(--purple);border-radius:2px;display:flex;align-items:center;justify-content:center;"><span style="font-size:8px;font-weight:800;color:white;letter-spacing:0.03em;">AI</span></div>
+                          <div style="width:5px;height:1px;background:var(--line);"></div>
+                          <div style="flex:1;height:16px;background:var(--plt);border:1.5px solid var(--pb);border-radius:2px;"></div>
+                          <div style="width:5px;height:1px;background:var(--line);"></div>
+                          <div style="flex:1;height:16px;background:var(--plt);border:1.5px solid var(--pb);border-radius:2px;"></div>
+                        </div>
+                        <span style="font-size:0.75em;color:var(--purple);flex-shrink:0;font-weight:800;">→ 가속</span>
+                      </div>
+                    </div>
+                    
+                  </div>
+                </div>
+                <div class="ns">
+                  <div class="ns-hd"><span class="ns-num">03</span><span class="ns-tag">/think</span></div>
+                  <div class="ns-rule"></div>
+                  <div class="ns-title">핵심 질문</div>
+                  <div class="ns-body">에이전트들이 내 <strong>의사결정을 돕고</strong> 있는가, <br>아니면 내가 검토해야 할 쓰레기(slop)만 양산하고 있는가?</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+<!-- ══ DAY 3 SECTION TITLE ════════════════════════════════ -->
+<section class="s-day">
+  <div class="day-content">
+    <div class="day-eyebrow">DAY 3</div>
+    <div class="day-title">INFRA</div>
+    <div class="day-line"></div>
+    <p class="day-sub">유연하고 안전한 인프라</p>
+    </div>
+</section>
+
+<!-- ══ DAY 3-B. INFRA 4 LENS ══════════════════════════════ -->
+      <section>
+        <div class="si">
+          <div class="meta">
+            <span class="pn">PAGE 05 / 15</span><span style="color: var(--text3)">·</span>DAY 3 — INFRA · 유연하고 안전한 인프라<span class="meta-right">7일간의 AI일주</span>
+          </div>
+          <div class="tc">
+            <div class="cl">
+              <div class="disp" style="font-size: 2.5em">Stay Fluid<br />Stay Safe</div>
+              <div class="disp-rule"></div>
+              <p class="disp-sub">종속된 시스템은 죽은 시스템이다</p>
+            </div>
+            <div class="vdiv"></div>
+            <div class="cr">
+              <div class="nss-2col">
+                <div class="ns-2">
+                  <div class="ns-hd"><span class="ns-num">01</span><span class="ns-tag">/flexibility</span></div>
+                  <div class="ns-rule"></div>
+                  <div class="ns-title">유연성</div>
+                  <div class="ns-body">언제든 더 나은 대안으로 옮길 수 있는가<br><strong>Model-Agnostic</strong> 구조</div>
+                </div>
+                <div class="ns-2">
+                  <div class="ns-hd"><span class="ns-num">02</span><span class="ns-tag">/economy</span></div>
+                  <div class="ns-rule"></div>
+                  <div class="ns-title">경제성</div>
+                  <div class="ns-body">같은 일을 작업하는데 드는 시간과 비용이 <br>적게 드는가</div>
+                </div>
+                <div class="ns-2">
+                  <div class="ns-hd"><span class="ns-num">03</span><span class="ns-tag">/performance</span></div>
+                  <div class="ns-rule"></div>
+                  <div class="ns-title">성능</div>
+                  <div class="ns-body">속도와 품질의 균형 - 응답 지연은 <br><strong>사용자 이탈</strong>로 직결</div>
+                </div>
+                <div class="ns-2">
+                  <div class="ns-hd"><span class="ns-num">04</span><span class="ns-tag">/security</span></div>
+                  <div class="ns-rule"></div>
+                  <div class="ns-title">안정성 · 보안</div>
+                  <div class="ns-body">AI 도입 기업 <strong>95%</strong> 중 <br>보안이 갖춰진 기업은 단 <strong>1%</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+<!-- ══ DAY 4 SECTION TITLE ════════════════════════════════ -->
+<section class="s-day">
+  <div class="day-content">
+    <div class="day-eyebrow">DAY 4</div>
+    <div class="day-title">BUILD</div>
+    <div class="day-line"></div>
+    <p class="day-sub">딸깍의 함정</p>
+    </div>
+</section>
+
+<!-- ══ 06. DAY 4-A · BUILD 개요 ════════════════════════════ -->
+      <section>
+        <div class="si">
+          <div class="meta">
+            <span class="pn">PAGE 06 / 15</span><span style="color: var(--text3)">·</span>DAY 4 — BUILD · 딸깍의 함정<span class="meta-right">7일간의 AI일주</span>
+          </div>
+          <div class="tc">
+            <div class="cl">
+              <div class="disp">AVOID<br>THE<br>TRAP</div>
+              <div class="disp-rule"></div>
+              <p class="disp-sub">쉽고 빠른 구현의 함정</p>
+            </div>
+            <div class="vdiv"></div>
+            <div class="cr" style="justify-content:center;">
+              <div style="display:flex; flex-direction:column; flex:1; justify-content:center; gap:0;">
+
+                <div style="display:flex; align-items:baseline; justify-content:space-between; padding:13px 0; border-top:1px solid var(--line);">
+                  <div style="display:flex; align-items:baseline; gap:18px;">
+                    <span style="font-family:'Inter',sans-serif; font-size:0.38em; font-weight:700; letter-spacing:0.12em; color:var(--text3); flex-shrink:0;">01</span>
+                    <span style="font-size:0.65em; font-weight:800; color:var(--text); letter-spacing:-0.015em;">Define</span>
+                  </div>
+                </div>
+
+                <div style="display:flex; align-items:baseline; justify-content:space-between; padding:13px 0; border-top:1px solid var(--line);">
+                  <div style="display:flex; align-items:baseline; gap:18px;">
+                    <span style="font-family:'Inter',sans-serif; font-size:0.38em; font-weight:700; letter-spacing:0.12em; color:var(--text3); flex-shrink:0;">02</span>
+                    <span style="font-size:0.65em; font-weight:800; color:var(--text); letter-spacing:-0.015em;">Product Requirement</span>
+                  </div>
+                </div>
+
+                <div style="display:flex; align-items:baseline; justify-content:space-between; padding:13px 0; border-top:1px solid var(--line);">
+                  <div style="display:flex; align-items:baseline; gap:18px;">
+                    <span style="font-family:'Inter',sans-serif; font-size:0.38em; font-weight:700; letter-spacing:0.12em; color:var(--text3); flex-shrink:0;">03</span>
+                    <span style="font-size:0.65em; font-weight:800; color:var(--text); letter-spacing:-0.015em;">Architecturing</span>
+                  </div>
+                </div>
+
+                <div style="display:flex; align-items:baseline; justify-content:space-between; padding:13px 0; border-top:1px solid var(--line);">
+                  <div style="display:flex; align-items:baseline; gap:18px;">
+                    <span style="font-family:'Inter',sans-serif; font-size:0.38em; font-weight:700; letter-spacing:0.12em; color:var(--text3); flex-shrink:0;">04</span>
+                    <span style="font-size:0.65em; font-weight:800; color:var(--text); letter-spacing:-0.015em;">Build</span>
+                  </div>
+                </div>
+
+                <div style="display:flex; align-items:baseline; justify-content:space-between; padding:13px 0; border-top:1px solid var(--line);">
+                  <div style="display:flex; align-items:baseline; gap:18px;">
+                    <span style="font-family:'Inter',sans-serif; font-size:0.38em; font-weight:700; letter-spacing:0.12em; color:var(--text3); flex-shrink:0;">05</span>
+                    <span style="font-size:0.65em; font-weight:800; color:var(--text); letter-spacing:-0.015em;">Test &amp; QA</span>
+                  </div>
+                </div>
+
+                <div style="display:flex; align-items:baseline; justify-content:space-between; padding:13px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+                  <div style="display:flex; align-items:baseline; gap:18px;">
+                    <span style="font-family:'Inter',sans-serif; font-size:0.38em; font-weight:700; letter-spacing:0.12em; color:var(--text3); flex-shrink:0;">06</span>
+                    <span style="font-size:0.65em; font-weight:800; color:var(--text); letter-spacing:-0.015em;">Documentation</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+<!-- ══ 07. DAY 4-B · 01 Define ════════════════════ -->
+      <section>
+        <div class="si">
+          <div class="meta">
+            <span class="pn">PAGE 07 / 15</span><span style="color: var(--text3)">·</span>DAY 4 — BUILD · 딸깍의 함정<span class="meta-right">7일간의 AI일주</span>
+          </div>
+          <div class="tc">
+            <div class="cl" style="justify-content:flex-end; padding-bottom:4%;">
+              <div style="font-size:0.33em; font-weight:700; letter-spacing:0.42em; text-transform:uppercase; color:var(--text3); margin-bottom:20px; display:flex; align-items:center; gap:14px;"><span>01</span><span style="width:28px; height:1px; background:currentColor; display:inline-block; opacity:0.4;"></span><span>Define</span></div>
+              <div style="height:2px; width:40px; background:var(--purple); margin-bottom:22px;"></div>
+              <div style="font-size:4.2em; font-weight:900; line-height:0.9; letter-spacing:-0.055em; color:var(--purple); text-transform:uppercase;">THE<br>ILLUSION<br>OF ACTION</div>
+            </div>
+            <div class="vdiv"></div>
+            <div class="cr" style="gap:0; justify-content:center;">
+              <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding-bottom:28px; border-bottom:1px solid var(--line);">
+                <div style="display:flex; gap:14px; align-items:flex-start;">
+                  <div style="font-family:'Georgia',serif; font-size:2.8em; color:rgba(76,29,149,0.1); line-height:0.85; flex-shrink:0; user-select:none;">"</div>
+                  <div>
+                    <div style="font-size:0.62em; color:var(--text); line-height:1.65; font-weight:600; margin-bottom:10px;">전혀 할 필요가 없는 일을 아주 효율적으로 하는 것만큼 쓸모없는 일은 없다.</div>
+                    <div style="font-size:0.46em; font-weight:700; color:var(--purple);">피터 드러커 · Peter Drucker</div>
+                  </div>
+                </div>
+              </div>
+              <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding-top:28px;">
+                <div style="display:flex; gap:14px; align-items:flex-start;">
+                  <div style="font-family:'Georgia',serif; font-size:2.8em; color:rgba(76,29,149,0.1); line-height:0.85; flex-shrink:0; user-select:none;">"</div>
+                  <div>
+                    <div style="font-size:0.62em; color:var(--text); line-height:1.65; font-weight:600; margin-bottom:10px;">내게 문제를 해결할 한 시간이 주어진다면, 나는 문제를 정의하는 데 55분을 쓰고 <br>해결책을 찾는 데 5분만 쓰겠다.</div>
+                    <div style="font-size:0.46em; font-weight:700; color:var(--purple);">알베르트 아인슈타인 · Albert Einstein</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+<!-- ══ 08. DAY 4-C · ② 요구사항 정의 4-Layer ════════ -->
+      <section>
+        <div class="si" style="padding-bottom:10px;">
+          <div class="meta">
+            <span class="pn">PAGE 08 / 15</span><span style="color:var(--text3)">·</span>DAY 4 — BUILD · 딸깍의 함정<span class="meta-right">7일간의 AI일주</span>
+          </div>
+          <div style="font-size:0.36em;font-weight:700;color:var(--text3);letter-spacing:0.3em;text-transform:uppercase;margin-bottom:10px;flex-shrink:0;">02 — Product Requirement</div>
+          <div style="display:flex;flex-direction:column;flex:1;min-height:0;">
+
+            <div style="display:flex;align-items:stretch;border-top:1px solid var(--line);flex:1;min-height:0;">
+              <div style="width:116px;flex-shrink:0;padding:9px 16px 9px 0;display:flex;flex-direction:column;justify-content:center;gap:2px;">
+                <span style="font-size:0.52em;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:var(--pmid);line-height:1.45;">Pain<br>Point</span>
+              </div>
+              <div style="width:1px;background:var(--line);margin:9px 16px 9px 0;flex-shrink:0;"></div>
+              <div style="flex:1;padding:9px 0;display:flex;flex-direction:column;justify-content:space-between;font-size:0.6em;color:var(--text2);">
+                <div style="display:grid;grid-template-columns:1fr 84px 96px 72px;gap:8px;padding-bottom:4px;border-bottom:1px solid var(--line);font-size:0.8em;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);">
+                  <span>ID · 사용자의 고통</span><span>Stakeholder</span><span>본질적 결핍</span><span style="text-align:right;">Priority</span>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 84px 96px 72px;gap:8px;padding:3px 0;border-bottom:1px solid rgba(30,10,110,0.06);align-items:center;">
+                  <span><span style="font-family:'Courier New',monospace;font-weight:700;color:var(--pmid);">P-1</span>&ensp;<strong>비정상적 에너지 비용 발생</strong></span>
+                  <span style="color:var(--text2);">농장주</span>
+                  <span style="font-size:0.88em;color:#b45309;font-weight:700;">수익성 결여</span>
+                  <span style="text-align:right;font-family:'Courier New',monospace;font-weight:700;color:#dc2626;font-size:0.86em;">URGENT</span>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 84px 96px 72px;gap:8px;padding:3px 0;border-bottom:1px solid rgba(30,10,110,0.06);align-items:center;">
+                  <span><span style="font-family:'Courier New',monospace;font-weight:700;color:var(--pmid);">P-2</span>&ensp;<strong>식물 생육 불균형 및 고사 리스크</strong></span>
+                  <span style="color:var(--text2);">재배사</span>
+                  <span style="font-size:0.88em;color:#dc2626;font-weight:700;">생명 가치 위협</span>
+                  <span style="text-align:right;font-family:'Courier New',monospace;font-weight:700;color:#dc2626;font-size:0.86em;">URGENT</span>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 84px 96px 72px;gap:8px;padding:3px 0;border-bottom:1px solid rgba(30,10,110,0.06);align-items:center;">
+                  <span><span style="font-family:'Courier New',monospace;font-weight:700;color:var(--pmid);">P-3</span>&ensp;<strong>24시간 감시로 인한 피로도</strong></span>
+                  <span style="color:var(--text2);">현장 작업자</span>
+                  <span style="font-size:0.88em;color:#7c3aed;font-weight:700;">인간 존엄성 저해</span>
+                  <span style="text-align:right;font-family:'Courier New',monospace;font-weight:700;color:#d97706;font-size:0.86em;">Must</span>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 84px 96px 72px;gap:8px;padding:3px 0;align-items:center;">
+                  <span><span style="font-family:'Courier New',monospace;font-weight:700;color:var(--pmid);">P-4</span>&ensp;<strong>기술 오작동에 대한 불안</strong></span>
+                  <span style="color:var(--text2);">기술 보안팀</span>
+                  <span style="font-size:0.88em;color:#0284c7;font-weight:700;">통제권 상실</span>
+                  <span style="text-align:right;font-family:'Courier New',monospace;font-weight:700;color:#d97706;font-size:0.86em;">Must</span>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;align-items:stretch;border-top:1px solid var(--line);flex:1;min-height:0;">
+              <div style="width:116px;flex-shrink:0;padding:9px 16px 9px 0;display:flex;flex-direction:column;justify-content:center;gap:2px;">
+                <span style="font-size:0.52em;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:#0284c7;line-height:1.45;">Epic</span>
+              </div>
+              <div style="width:1px;background:var(--line);margin:9px 16px 9px 0;flex-shrink:0;"></div>
+              <div style="flex:1;padding:9px 0;display:flex;flex-direction:column;justify-content:space-between;font-size:0.6em;color:var(--text2);">
+                <div style="display:grid;grid-template-columns:1fr 76px 80px 72px;gap:8px;padding-bottom:4px;border-bottom:1px solid var(--line);font-size:0.8em;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);">
+                  <span>ID · 상위 목표</span><span>Maps PP</span><span>핵심 가치</span><span style="text-align:right;">Priority</span>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 76px 80px 72px;gap:8px;padding:3px 0;border-bottom:1px solid rgba(30,10,110,0.06);align-items:center;">
+                  <span><span style="font-family:'Courier New',monospace;font-weight:700;color:#0284c7;">ENE</span>&ensp;<strong>에너지 비용 효율화</strong></span>
+                  <span style="font-family:'Courier New',monospace;font-size:0.88em;color:var(--pmid);">P-1, P-3</span>
+                  <span style="font-size:0.88em;color:#047857;font-weight:700;">비용 최적화</span>
+                  <span style="text-align:right;font-family:'Courier New',monospace;font-weight:700;color:#dc2626;font-size:0.86em;">URGENT</span>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 76px 80px 72px;gap:8px;padding:3px 0;border-bottom:1px solid rgba(30,10,110,0.06);align-items:center;">
+                  <span><span style="font-family:'Courier New',monospace;font-weight:700;color:#0284c7;">ENV</span>&ensp;<strong>생육 환경 정밀 제어</strong></span>
+                  <span style="font-family:'Courier New',monospace;font-size:0.88em;color:var(--pmid);">P-2, P-3</span>
+                  <span style="font-size:0.88em;color:#0284c7;font-weight:700;">품질 극대화</span>
+                  <span style="text-align:right;font-family:'Courier New',monospace;font-weight:700;color:#dc2626;font-size:0.86em;">URGENT</span>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 76px 80px 72px;gap:8px;padding:3px 0;align-items:center;">
+                  <span><span style="font-family:'Courier New',monospace;font-weight:700;color:#0284c7;">GOV</span>&ensp;<strong>시스템 거버넌스 구축</strong></span>
+                  <span style="font-family:'Courier New',monospace;font-size:0.88em;color:var(--pmid);">P-4</span>
+                  <span style="font-size:0.88em;color:#b45309;font-weight:700;">리스크 관리</span>
+                  <span style="text-align:right;font-family:'Courier New',monospace;font-weight:700;color:#d97706;font-size:0.86em;">Must</span>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;align-items:stretch;border-top:1px solid var(--line);flex:1;min-height:0;">
+              <div style="width:116px;flex-shrink:0;padding:9px 16px 9px 0;display:flex;flex-direction:column;justify-content:center;gap:2px;">
+                <span style="font-size:0.52em;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:#047857;line-height:1.45;">Function</span>
+              </div>
+              <div style="width:1px;background:var(--line);margin:9px 16px 9px 0;flex-shrink:0;"></div>
+              <div style="flex:1;padding:9px 0;display:flex;flex-direction:column;justify-content:space-between;font-size:0.6em;color:var(--text2);">
+                <div style="display:grid;grid-template-columns:44px 78px 1fr;gap:10px;padding-bottom:4px;border-bottom:1px solid var(--line);font-size:0.8em;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);">
+                  <span>Epic</span><span>FC_ID</span><span>주요 기능 · 역할</span>
+                </div>
+                <div style="display:grid;grid-template-columns:44px 78px 1fr;gap:10px;padding:3px 0;border-bottom:1px solid rgba(30,10,110,0.06);align-items:baseline;">
+                  <span style="font-family:'Courier New',monospace;font-weight:700;color:#0284c7;font-size:0.88em;">ENE</span>
+                  <span style="font-family:'Courier New',monospace;font-weight:700;color:#047857;font-size:0.88em;">ENE_01</span>
+                  <span><strong>시간대별 요금제 연동 제어</strong>&ensp;<span style="color:var(--text3);">전력 단가 낮은 시간대 냉난방 집중</span></span>
+                </div>
+                <div style="display:grid;grid-template-columns:44px 78px 1fr;gap:10px;padding:3px 0;border-bottom:1px solid rgba(30,10,110,0.06);align-items:baseline;">
+                  <span style="font-family:'Courier New',monospace;font-weight:700;color:#0284c7;font-size:0.88em;">ENV</span>
+                  <span style="font-family:'Courier New',monospace;font-weight:700;color:#047857;font-size:0.88em;">ENV_01</span>
+                  <span><strong>생육 지표 실시간 분석</strong>&ensp;<span style="color:var(--text3);">VPD(포차) 기반 최적 습도·온도 유지</span></span>
+                </div>
+                <div style="display:grid;grid-template-columns:44px 78px 1fr;gap:10px;padding:3px 0;align-items:baseline;">
+                  <span style="font-family:'Courier New',monospace;font-weight:700;color:#0284c7;font-size:0.88em;">GOV</span>
+                  <span style="font-family:'Courier New',monospace;font-weight:700;color:#047857;font-size:0.88em;">GOV_01</span>
+                  <span><strong>긴급 수동 오버라이드</strong>&ensp;<span style="color:var(--text3);">센서 오류 시 즉각적인 물리적 제어 전환</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;align-items:stretch;border-top:1px solid var(--line);border-bottom:1px solid var(--line);flex:1;min-height:0;">
+              <div style="width:116px;flex-shrink:0;padding:9px 16px 9px 0;display:flex;flex-direction:column;justify-content:center;gap:2px;">
+                <span style="font-size:0.52em;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:#b45309;line-height:1.45;">Require-<br>ment</span>
+              </div>
+              <div style="width:1px;background:var(--line);margin:9px 16px 9px 0;flex-shrink:0;"></div>
+              <div style="flex:1;padding:9px 0;display:flex;flex-direction:column;justify-content:space-between;font-size:0.6em;color:var(--text2);">
+                <div style="display:grid;grid-template-columns:78px 68px 1fr 60px;gap:10px;padding-bottom:4px;border-bottom:1px solid var(--line);font-size:0.8em;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);">
+                  <span>FC_ID</span><span>REQ_ID</span><span>세부 요구사항 · 비고</span><span style="text-align:right;">난이도</span>
+                </div>
+                <div style="display:grid;grid-template-columns:78px 68px 1fr 60px;gap:10px;padding:3px 0;border-bottom:1px solid rgba(30,10,110,0.06);align-items:baseline;">
+                  <span style="font-family:'Courier New',monospace;font-weight:700;color:#047857;font-size:0.88em;">ENE_01</span>
+                  <span style="font-family:'Courier New',monospace;font-weight:700;color:#b45309;font-size:0.88em;">REQ_01</span>
+                  <span><strong>기상청 API 연동 및 24시간 부하 예측</strong>&ensp;<span style="color:var(--text3);">데이터 정합성 중요</span></span>
+                  <span style="text-align:right;font-family:'Courier New',monospace;font-weight:700;color:#d97706;font-size:0.86em;">Medium</span>
+                </div>
+                <div style="display:grid;grid-template-columns:78px 68px 1fr 60px;gap:10px;padding:3px 0;border-bottom:1px solid rgba(30,10,110,0.06);align-items:baseline;">
+                  <span style="font-family:'Courier New',monospace;font-weight:700;color:#047857;font-size:0.88em;">ENV_01</span>
+                  <span style="font-family:'Courier New',monospace;font-weight:700;color:#b45309;font-size:0.88em;">REQ_02</span>
+                  <span><strong>환경 제어 오차 ±0.5°C 이내 유지</strong>&ensp;<span style="color:var(--text3);">PID 제어 등 적용</span></span>
+                  <span style="text-align:right;font-family:'Courier New',monospace;font-weight:700;color:#dc2626;font-size:0.86em;">High</span>
+                </div>
+                <div style="display:grid;grid-template-columns:78px 68px 1fr 60px;gap:10px;padding:3px 0;align-items:baseline;">
+                  <span style="font-family:'Courier New',monospace;font-weight:700;color:#047857;font-size:0.88em;">GOV_01</span>
+                  <span style="font-family:'Courier New',monospace;font-weight:700;color:#b45309;font-size:0.88em;">REQ_03</span>
+                  <span><strong>통신 두절 시 로컬 세이프 모드 진입</strong>&ensp;<span style="color:#dc2626;font-weight:700;">Fail-Safe 메커니즘</span></span>
+                  <span style="text-align:right;font-family:'Courier New',monospace;font-weight:700;color:#dc2626;font-size:0.86em;">Urgent</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+<!-- ══ 09. DAY 4-D · 03-06 Build Process ══════════════════════════════════ -->
+      <section>
+        <div class="si" style="padding-bottom:10px;">
+          <div class="meta">
+            <span class="pn">PAGE 09 / 13</span><span style="color: var(--text3)">·</span>DAY 4 — BUILD · 딸깍의 함정<span class="meta-right">7일간의 AI일주</span>
+          </div>
+          <div style="display:flex;flex-direction:column;flex:1;min-height:0;">
+
+            <!-- 03 Architecturing -->
+            <div style="display:flex;align-items:stretch;border-top:1px solid var(--line);flex:1;min-height:0;">
+              <div style="width:126px;flex-shrink:0;padding:8px 16px 8px 0;display:flex;flex-direction:column;justify-content:center;gap:2px;">
+                <span style="font-size:0.34em;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--text3);">03</span>
+                <span style="font-size:0.44em;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:#047857;line-height:1.35;">Architec-<br>turing</span>
+              </div>
+              <div style="width:1px;background:var(--line);margin:8px 16px 8px 0;flex-shrink:0;"></div>
+              <div style="flex:1;padding:8px 0;display:flex;flex-direction:column;gap:5px;justify-content:center;">
+                <div style="font-size:0.39em;font-weight:800;color:#047857;text-transform:uppercase;letter-spacing:0.09em;">Zero Trust &mdash; <span style="font-weight:500;color:var(--text2);">기술을 믿지 말고, 모든 연결을 검증하라</span></div>
+                <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:5px;">
+                  <div style="background:white;border:1px solid var(--line);border-top:3px solid #7c3aed;border-radius:5px;padding:6px 8px;">
+                    <div style="font-size:0.46em;font-weight:800;color:#7c3aed;text-transform:uppercase;letter-spacing:0.04em;padding-bottom:3px;margin-bottom:3px;border-bottom:1px solid rgba(124,58,237,0.12);">Identity</div>
+                    <div style="font-size:0.44em;color:var(--text2);line-height:1.5;">강력 인증 · MFA<br>권한 최소화</div>
+                  </div>
+                  <div style="background:white;border:1px solid var(--line);border-top:3px solid #2563eb;border-radius:5px;padding:6px 8px;">
+                    <div style="font-size:0.46em;font-weight:800;color:#2563eb;text-transform:uppercase;letter-spacing:0.04em;padding-bottom:3px;margin-bottom:3px;border-bottom:1px solid rgba(37,99,235,0.12);">Device</div>
+                    <div style="font-size:0.44em;color:var(--text2);line-height:1.5;">기기 상태 검증<br>컴플라이언스</div>
+                  </div>
+                  <div style="background:white;border:1px solid var(--line);border-top:3px solid #0891b2;border-radius:5px;padding:6px 8px;">
+                    <div style="font-size:0.46em;font-weight:800;color:#0891b2;text-transform:uppercase;letter-spacing:0.04em;padding-bottom:3px;margin-bottom:3px;border-bottom:1px solid rgba(8,145,178,0.12);">Network</div>
+                    <div style="font-size:0.44em;color:var(--text2);line-height:1.5;">세그멘테이션<br>암호화 · 내부망 의심</div>
+                  </div>
+                  <div style="background:white;border:1px solid var(--line);border-top:3px solid #047857;border-radius:5px;padding:6px 8px;">
+                    <div style="font-size:0.46em;font-weight:800;color:#047857;text-transform:uppercase;letter-spacing:0.04em;padding-bottom:3px;margin-bottom:3px;border-bottom:1px solid rgba(4,120,87,0.12);">SaaS / Apps</div>
+                    <div style="font-size:0.44em;color:var(--text2);line-height:1.5;">API · 앱 접근 제어<br>권한 격리</div>
+                  </div>
+                  <div style="background:white;border:1px solid var(--line);border-top:3px solid #d97706;border-radius:5px;padding:6px 8px;">
+                    <div style="font-size:0.46em;font-weight:800;color:#d97706;text-transform:uppercase;letter-spacing:0.04em;padding-bottom:3px;margin-bottom:3px;border-bottom:1px solid rgba(217,119,6,0.12);">Data</div>
+                    <div style="font-size:0.44em;color:var(--text2);line-height:1.5;">분류 · 암호화<br>유출 경로 차단</div>
+                  </div>
+                  <div style="background:white;border:1px solid var(--line);border-top:3px solid #dc2626;border-radius:5px;padding:6px 8px;">
+                    <div style="font-size:0.46em;font-weight:800;color:#dc2626;text-transform:uppercase;letter-spacing:0.04em;padding-bottom:3px;margin-bottom:3px;border-bottom:1px solid rgba(220,38,38,0.12);">Visibility</div>
+                    <div style="font-size:0.44em;color:var(--text2);line-height:1.5;">실시간 모니터링<br>이상징후 탐지</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 04 Build — 박스 없음 -->
+            <div style="display:flex;align-items:stretch;border-top:1px solid var(--line);flex:0.52;min-height:0;">
+              <div style="width:126px;flex-shrink:0;padding:8px 16px 8px 0;display:flex;flex-direction:column;justify-content:center;gap:2px;">
+                <span style="font-size:0.34em;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--text3);">04</span>
+                <span style="font-size:0.44em;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:#059669;line-height:1.35;">Build</span>
+              </div>
+              <div style="width:1px;background:var(--line);margin:8px 16px 8px 0;flex-shrink:0;"></div>
+              <div style="flex:1;padding:8px 0;display:flex;align-items:center;">
+                <div style="background:white;border:1px solid var(--line);border-left:3px solid #059669;border-radius:5px;padding:8px 14px;width:100%;display:flex;gap:14px;align-items:flex-start;">
+                  <div style="font-size:0.42em;font-weight:800;color:#059669;text-transform:uppercase;letter-spacing:0.06em;flex-shrink:0;padding-top:2px;min-width:76px;">설계 우선</div>
+                  <div style="font-size:0.52em;color:var(--text2);line-height:1.65;">코딩에 앞서 <strong>설계에 90%를 할애</strong></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 05 Test & QA -->
+            <div style="display:flex;align-items:stretch;border-top:1px solid var(--line);flex:1.6;min-height:0;">
+              <div style="width:126px;flex-shrink:0;padding:8px 16px 8px 0;display:flex;flex-direction:column;justify-content:center;gap:2px;">
+                <span style="font-size:0.34em;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--text3);">05</span>
+                <span style="font-size:0.44em;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:#b45309;line-height:1.35;">Test<br>&amp; QA</span>
+              </div>
+              <div style="width:1px;background:var(--line);margin:8px 16px 8px 0;flex-shrink:0;"></div>
+              <div style="flex:1;padding:8px 0;display:flex;flex-direction:column;gap:6px;justify-content:center;">
+                <div style="background:white;border:1px solid var(--line);border-left:3px solid #b45309;border-radius:5px;padding:8px 14px;display:flex;gap:14px;align-items:flex-start;flex:1;">
+                  <div style="font-size:0.42em;font-weight:800;color:#b45309;text-transform:uppercase;letter-spacing:0.06em;flex-shrink:0;padding-top:2px;min-width:76px;">비즈니스 QA</div>
+                  <div style="font-size:0.52em;color:var(--text2);line-height:1.65;">기능이 아니라 <strong>임팩트를 검증</strong></div>
+                </div>
+                <div style="background:white;border:1px solid var(--line);border-left:3px solid #b45309;border-radius:5px;padding:8px 14px;display:flex;gap:14px;align-items:flex-start;flex:1;">
+                  <div style="font-size:0.42em;font-weight:800;color:#b45309;text-transform:uppercase;letter-spacing:0.06em;flex-shrink:0;padding-top:2px;min-width:76px;">가설 검증</div>
+                  <div style="font-size:0.52em;color:var(--text2);line-height:1.65;"><strong>모든 기능은 하나의 가설</strong> - 가설이 틀렸을 때 빠르게 피벗할 수 있는 구조를 설계 단계에서 준비</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 06 Documentation -->
+            <div style="display:flex;align-items:stretch;border-top:1px solid var(--line);border-bottom:1px solid var(--line);flex:1;min-height:0;">
+              <div style="width:126px;flex-shrink:0;padding:8px 16px 8px 0;display:flex;flex-direction:column;justify-content:center;gap:2px;">
+                <span style="font-size:0.34em;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--text3);">06</span>
+                <span style="font-size:0.44em;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:#d97706;line-height:1.35;">Documen-<br>tation</span>
+              </div>
+              <div style="width:1px;background:var(--line);margin:8px 16px 8px 0;flex-shrink:0;"></div>
+              <div style="flex:1;padding:8px 0;display:flex;align-items:center;">
+                <div style="background:white;border:1px solid var(--line);border-left:3px solid #d97706;border-radius:5px;padding:8px 14px;width:100%;display:flex;gap:14px;align-items:flex-start;">
+                  <div style="font-size:0.42em;font-weight:800;color:#d97706;text-transform:uppercase;letter-spacing:0.06em;flex-shrink:0;padding-top:2px;min-width:76px;">점진적 자동화</div>
+                  <div style="font-size:0.52em;color:var(--text2);line-height:1.65;"><strong>Strategic Delay</strong> - 거버넌스 테두리 안에서 안전함이 검증된 영역부터 순차적으로 자동화</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+<section class="s-day">
+  <div class="day-content">
+    <div class="day-eyebrow">DAY 5</div>
+    <div class="day-title">USER<br>EXPERIENCE</div>
+    <div class="day-line"></div>
+    <p class="day-sub">기술 중심이 아닌 인류학 중심으로</p>
+  </div>
+</section>
+
+<!-- ══ 10. DAY 5-A · HUMANITY MATTERS ════════════════════ -->
+      <section>
+        <div class="si">
+          <div class="meta">
+            <span class="pn">PAGE 10 / 13</span><span style="color: var(--text3)">·</span>DAY 5 — USER EXPERIENCE · HUMANITY MATTERS<span class="meta-right">7일간의 AI일주</span>
+          </div>
+          <div class="tc">
+            <div class="cl">
+              <div class="disp" style="font-size:2em">HUMANITY<br>MATTERS</div>
+              <div class="disp-rule"></div>
+              <p class="disp-sub"><strong>기술은 답을 주지만,</strong> 인류학은 질문을 준다.<br>상위 1%는 '어떤 고통을 해결하는가'를 먼저 정의한다.</p>
+            </div>
+            <div class="vdiv"></div>
+            <div class="cr">
+              <div class="nss">
+                <div class="ns">
+                  <div class="ns-hd"><span class="ns-num">01</span><span class="ns-tag">/steve jobs</span></div>
+                  <div class="ns-rule"></div>
+                  <div class="ns-title">기술 × 인류학</div>
+                  <div class="ns-body">"기술이 <em>인문학·인류학</em>과 결합했을 때 비로소 우리의 가슴을 울리는 결과를 낳습니다."<br> 최종 사용자는 결국 '사람'. <strong>맥락을 이해하지 못하는 기술은 외면받는다.</strong></div>
+                </div>
+                <div class="ns">
+                  <div class="ns-hd"><span class="ns-num">02</span><span class="ns-tag">/satya nadella</span></div>
+                  <div class="ns-rule"></div>
+                  <div class="ns-title">공감이 혁신을 만든다</div>
+                  <div class="ns-body">"공감은 당신을 더 나은 혁신가로 만듭니다." UX는 화려한 UI가 아니라 <strong>인간에 대한 깊은 공감</strong>. <br>충족되지 않은 니즈를 읽는 것이 AX 혁신의 원동력이다.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+<!-- ══ 11. DAY 5-B · 기술 중심 vs 인류학 중심 ════════════ -->
+      <section>
+        <div class="si">
+          <div class="meta">
+            <span class="pn">PAGE 11 / 13</span><span style="color: var(--text3)">·</span>DAY 5 — USER EXPERIENCE · 관점의 전환<span class="meta-right">7일간의 AI일주</span>
+          </div>
+          <div class="tc">
+            <div class="cl">
+              <div class="disp" style="font-size:2.4em">USER<br>EXPE-<br>RIENCE</div>
+              <div class="disp-rule"></div>
+              <p class="disp-sub"><strong>기술 중심</strong>이 아닌<br><strong>인류학 중심</strong>으로의 전환<br>공감, 혁신의 원동력</p>
+            </div>
+            <div class="vdiv"></div>
+            <div class="cr" style="justify-content:center;">
+              <div style="width:100%;font-size:0.93em;">
+                <!-- header bar -->
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:11px;padding:0 1px;">
+                  <div style="width:3.2em;flex-shrink:0;"></div>
+                  <div style="font-size:0.7em;font-weight:700;letter-spacing:0.1em;color:rgba(170,40,40,0.65);text-transform:uppercase;padding:3px 11px;background:rgba(185,28,28,0.06);border-radius:20px;border:1px solid rgba(185,28,28,0.16);white-space:nowrap;">Past</div>
+                  <div style="flex:1;height:1.5px;background:linear-gradient(90deg,rgba(185,28,28,0.28) 0%,rgba(120,30,140,0.38) 55%,rgba(76,29,149,0.55) 100%);position:relative;">
+                    <div style="position:absolute;right:-1px;top:50%;transform:translateY(-50%);width:0;height:0;border-left:6px solid rgba(76,29,149,0.55);border-top:4px solid transparent;border-bottom:4px solid transparent;"></div>
+                  </div>
+                  <div style="font-size:0.7em;font-weight:700;letter-spacing:0.1em;color:var(--purple);text-transform:uppercase;padding:3px 11px;background:rgba(76,29,149,0.08);border-radius:20px;border:1px solid rgba(76,29,149,0.26);white-space:nowrap;">Future</div>
+                </div>
+                <!-- rows -->
+                <div style="display:flex;flex-direction:column;gap:5px;">
+                  <!-- 관점 -->
+                  <div style="display:flex;align-items:stretch;">
+                    <div style="width:3.2em;flex-shrink:0;display:flex;align-items:center;font-size:0.72em;color:var(--text3);font-weight:600;">관점</div>
+                    <div style="flex:1;padding:8px 13px;background:rgba(185,28,28,0.06);border-radius:8px 0 0 8px;border:1px solid rgba(185,28,28,0.13);border-right:none;color:rgba(150,40,40,0.72);font-weight:600;">기술 중심</div>
+                    <div style="width:30px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,rgba(185,28,28,0.06),rgba(76,29,149,0.08));border-top:1px solid rgba(130,50,140,0.1);border-bottom:1px solid rgba(130,50,140,0.1);">
+                      <svg width="13" height="8" viewBox="0 0 13 8" fill="none"><path d="M0 4H11.5M8 1L11.5 4L8 7" stroke="rgba(110,50,160,0.45)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <div style="flex:1;padding:8px 13px;background:rgba(76,29,149,0.09);border-radius:0 8px 8px 0;border:1px solid rgba(76,29,149,0.18);border-left:none;color:var(--purple);font-weight:700;">인류학 중심</div>
+                  </div>
+                  <!-- 질문 -->
+                  <div style="display:flex;align-items:stretch;">
+                    <div style="width:3.2em;flex-shrink:0;display:flex;align-items:center;font-size:0.72em;color:var(--text3);font-weight:600;">질문</div>
+                    <div style="flex:1;padding:8px 13px;background:rgba(185,28,28,0.06);border-radius:8px 0 0 8px;border:1px solid rgba(185,28,28,0.13);border-right:none;color:rgba(150,40,40,0.72);font-weight:600;font-style:italic;">How to Build</div>
+                    <div style="width:30px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,rgba(185,28,28,0.06),rgba(76,29,149,0.08));border-top:1px solid rgba(130,50,140,0.1);border-bottom:1px solid rgba(130,50,140,0.1);">
+                      <svg width="13" height="8" viewBox="0 0 13 8" fill="none"><path d="M0 4H11.5M8 1L11.5 4L8 7" stroke="rgba(110,50,160,0.45)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <div style="flex:1;padding:8px 13px;background:rgba(76,29,149,0.09);border-radius:0 8px 8px 0;border:1px solid rgba(76,29,149,0.18);border-left:none;color:var(--purple);font-weight:700;font-style:italic;">Why to Solve</div>
+                  </div>
+                  <!-- 산출물 -->
+                  <div style="display:flex;align-items:stretch;">
+                    <div style="width:3.2em;flex-shrink:0;display:flex;align-items:center;font-size:0.72em;color:var(--text3);font-weight:600;">산출물</div>
+                    <div style="flex:1;padding:8px 13px;background:rgba(185,28,28,0.06);border-radius:8px 0 0 8px;border:1px solid rgba(185,28,28,0.13);border-right:none;color:rgba(150,40,40,0.72);font-weight:600;">정답</div>
+                    <div style="width:30px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,rgba(185,28,28,0.06),rgba(76,29,149,0.08));border-top:1px solid rgba(130,50,140,0.1);border-bottom:1px solid rgba(130,50,140,0.1);">
+                      <svg width="13" height="8" viewBox="0 0 13 8" fill="none"><path d="M0 4H11.5M8 1L11.5 4L8 7" stroke="rgba(110,50,160,0.45)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <div style="flex:1;padding:8px 13px;background:rgba(76,29,149,0.09);border-radius:0 8px 8px 0;border:1px solid rgba(76,29,149,0.18);border-left:none;color:var(--purple);font-weight:700;">질문</div>
+                  </div>
+                  <!-- AI -->
+                  <div style="display:flex;align-items:stretch;">
+                    <div style="width:3.2em;flex-shrink:0;display:flex;align-items:center;font-size:0.72em;color:var(--text3);font-weight:600;">AI</div>
+                    <div style="flex:1;padding:8px 13px;background:rgba(185,28,28,0.06);border-radius:8px 0 0 8px;border:1px solid rgba(185,28,28,0.13);border-right:none;color:rgba(150,40,40,0.72);font-weight:600;">똑똑한 AI</div>
+                    <div style="width:30px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,rgba(185,28,28,0.06),rgba(76,29,149,0.08));border-top:1px solid rgba(130,50,140,0.1);border-bottom:1px solid rgba(130,50,140,0.1);">
+                      <svg width="13" height="8" viewBox="0 0 13 8" fill="none"><path d="M0 4H11.5M8 1L11.5 4L8 7" stroke="rgba(110,50,160,0.45)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <div style="flex:1;padding:8px 13px;background:rgba(76,29,149,0.09);border-radius:0 8px 8px 0;border:1px solid rgba(76,29,149,0.18);border-left:none;color:var(--purple);font-weight:700;">공감하는 AI</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+<!-- ══ DAY 6 SECTION TITLE ════════════════════════════════ -->
+<section class="s-day">
+  <div class="day-content">
+    <div class="day-eyebrow">DAY 6</div>
+    <div class="day-title">GOVERNANCE</div>
+    <div class="day-line"></div>
+    <p class="day-sub">자율주행 시대의 AI 거버넌스</p>
+    <div style="margin-top:28px; opacity:0.65;">
+      <svg xmlns="http://www.w3.org/2000/svg" width="200" height="80" viewBox="0 0 200 80">
+        <rect x="8" y="34" width="184" height="28" rx="7" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+        <path d="M48 34 L66 13 L134 13 L152 34Z" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.32)" stroke-width="1.5" stroke-linejoin="round"/>
+        <rect x="72" y="15" width="56" height="16" rx="3" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+        <circle cx="52" cy="64" r="14" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+        <circle cx="52" cy="64" r="6" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+        <circle cx="148" cy="64" r="14" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+        <circle cx="148" cy="64" r="6" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+        <rect x="183" y="40" width="9" height="7" rx="2" fill="rgba(255,255,180,0.5)" stroke="rgba(255,255,180,0.55)" stroke-width="1"/>
+        <rect x="8" y="40" width="7" height="7" rx="2" fill="rgba(255,100,100,0.4)" stroke="rgba(255,100,100,0.45)" stroke-width="1"/>
+        <rect x="94" y="9" width="12" height="5" rx="2.5" fill="rgba(255,255,255,0.3)" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+        <line x1="100" y1="4" x2="90" y2="9" stroke="rgba(255,255,255,0.22)" stroke-width="0.8"/>
+        <line x1="100" y1="4" x2="100" y2="9" stroke="rgba(255,255,255,0.22)" stroke-width="0.8"/>
+        <line x1="100" y1="4" x2="110" y2="9" stroke="rgba(255,255,255,0.22)" stroke-width="0.8"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 12. DAY 6 · GOVERNANCE ═════════════════════════════ -->
+      <section>
+        <div class="si">
+          <div class="meta">
+            <span class="pn">PAGE 12 / 13</span><span style="color: var(--text3)">·</span>DAY 6 — GOVERNANCE · 자율주행 시대의 AI 거버넌스<span class="meta-right">7일간의 AI일주</span>
+          </div>
+          <div class="tc">
+            <div class="cl">
+              <div class="disp" style="font-size:2.2em">AUTO<br>PILOT</div>
+              <div class="disp-rule"></div>
+              <p class="disp-sub" style="margin-bottom:10px;">자율주행 시대의<br><strong>AI 거버넌스</strong></p>
+              <div style="margin-top:16px;flex-shrink:0;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="180" height="72" viewBox="0 0 200 80">
+                  <rect x="8" y="34" width="184" height="28" rx="7" fill="rgba(76,29,149,0.08)" stroke="rgba(76,29,149,0.3)" stroke-width="1.5"/>
+                  <path d="M48 34 L66 13 L134 13 L152 34Z" fill="rgba(76,29,149,0.06)" stroke="rgba(76,29,149,0.28)" stroke-width="1.5" stroke-linejoin="round"/>
+                  <rect x="72" y="15" width="56" height="16" rx="3" fill="rgba(76,29,149,0.04)" stroke="rgba(76,29,149,0.15)" stroke-width="1"/>
+                  <circle cx="52" cy="64" r="14" fill="none" stroke="rgba(76,29,149,0.35)" stroke-width="2"/>
+                  <circle cx="52" cy="64" r="6" fill="rgba(76,29,149,0.12)" stroke="rgba(76,29,149,0.25)" stroke-width="1.5"/>
+                  <circle cx="148" cy="64" r="14" fill="none" stroke="rgba(76,29,149,0.35)" stroke-width="2"/>
+                  <circle cx="148" cy="64" r="6" fill="rgba(76,29,149,0.12)" stroke="rgba(76,29,149,0.25)" stroke-width="1.5"/>
+                  <rect x="183" y="40" width="9" height="7" rx="2" fill="rgba(200,160,0,0.4)" stroke="rgba(200,160,0,0.5)" stroke-width="1"/>
+                  <rect x="8" y="40" width="7" height="7" rx="2" fill="rgba(185,28,28,0.3)" stroke="rgba(185,28,28,0.4)" stroke-width="1"/>
+                  <rect x="94" y="9" width="12" height="5" rx="2.5" fill="rgba(76,29,149,0.2)" stroke="rgba(76,29,149,0.4)" stroke-width="1"/>
+                  <line x1="100" y1="4" x2="90" y2="9" stroke="rgba(76,29,149,0.2)" stroke-width="0.8"/>
+                  <line x1="100" y1="4" x2="100" y2="9" stroke="rgba(76,29,149,0.2)" stroke-width="0.8"/>
+                  <line x1="100" y1="4" x2="110" y2="9" stroke="rgba(76,29,149,0.2)" stroke-width="0.8"/>
+                </svg>
+              </div>
+            </div>
+            <div class="vdiv"></div>
+            <div class="cr" style="gap:12px;">
+              <div style="flex:1;background:white;border:1px solid rgba(76,29,149,0.15);border-radius:8px;padding:14px 16px;">
+                <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:5px;"><span style="font-size:1.3em;font-weight:900;color:var(--purple);letter-spacing:-0.04em;">01</span><span style="font-family:Courier New,monospace;font-size:0.42em;color:var(--text3);">Secure by Design</span></div>
+                <div style="height:1px;background:var(--line);margin-bottom:7px;"></div>
+                <div style="font-size:0.66em;font-weight:800;color:var(--purple);margin-bottom:4px;">안전벨트 &amp; 브레이크</div>
+                <div style="font-size:0.59em;color:var(--text2);line-height:1.65;"><strong>Protect</strong> Zero Trust · <strong>Detect</strong> 실시간 모니터링 · <strong>Respond</strong> 즉시 복구 거버넌스</div>
+              </div>
+              <div style="flex:1;background:white;border:1px solid rgba(76,29,149,0.15);border-radius:8px;padding:14px 16px;">
+                <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:5px;"><span style="font-size:1.3em;font-weight:900;color:var(--purple);letter-spacing:-0.04em;">02</span><span style="font-family:Courier New,monospace;font-size:0.42em;color:var(--text3);">Human Feedback Loop</span></div>
+                <div style="height:1px;background:var(--line);margin-bottom:7px;"></div>
+                <div style="font-size:0.66em;font-weight:800;color:var(--purple);margin-bottom:4px;">라이다 센서</div>
+                <div style="font-size:0.59em;color:var(--text2);line-height:1.65;">AI 결과물에 대한 <strong>피드백을 실시간으로 수집</strong>하는 루프<br>정답률과 만족도 사이 간극은 인간의 피드백으로만 메울 수 있음</div>
+              </div>
+              <div style="flex:1;background:white;border:1px solid rgba(76,29,149,0.15);border-radius:8px;padding:14px 16px;">
+                <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:5px;"><span style="font-size:1.3em;font-weight:900;color:var(--purple);letter-spacing:-0.04em;">03</span><span style="font-family:Courier New,monospace;font-size:0.42em;color:var(--text3);">Delayed Automation</span></div>
+                <div style="height:1px;background:var(--line);margin-bottom:7px;"></div>
+                <div style="font-size:0.66em;font-weight:800;color:var(--purple);margin-bottom:4px;">오토파일럿</div>
+                <div style="font-size:0.59em;color:var(--text2);line-height:1.65;"><strong>Process First, Code Later.</strong> 수동으로 충분히 반복하며 병목을 체득 <br>점진적 자동화</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+<section class="s-day">
+  <div class="day-content">
+    <div class="day-eyebrow">DAY 7</div>
+    <div class="day-title">BEYOND<br>FOMO</div>
+    <div class="day-line"></div>
+    <p class="day-sub">기술적 효율의 끝은 언제나 인간의 자유</p>
+  </div>
+</section>
+
+<!-- ══ 13. DAY 7 · BEYOND FOMO ═══════════════════════════ -->
+      <section>
+        <div class="si">
+          <div class="meta">
+            <span class="pn">PAGE 13 / 13</span><span style="color: var(--text3)">·</span>DAY 7 — BEYOND FOMO<span class="meta-right">7일간의 AI일주</span>
+          </div>
+          <div class="tc">
+            <div class="cl">
+              <div class="disp" style="font-size:2.2em">BEYOND<br>FOMO</div>
+              <div class="disp-rule"></div>
+              <p class="disp-sub">노동읭 양적 팽창<br><strong>기술의 끝은 언제나 인간의 자유</strong></p>
+            </div>
+            <div class="vdiv"></div>
+            <div class="cr" style="gap:0;">
+              <div style="flex:1;display:flex;flex-direction:column;padding-bottom:14px;border-bottom:1px solid var(--line);">
+                <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px;">
+                  <span style="font-size:0.56em;font-weight:800;letter-spacing:0.07em;color:var(--purple);text-transform:uppercase;">에이브러햄 조슈아 헤쉘</span>
+                  <span style="font-family:'Courier New',monospace;font-size:0.48em;color:var(--text3);">/sabbath</span>
+                </div>
+                <div style="border-left:2px solid rgba(76,29,149,0.28);padding-left:12px;flex:1;">
+                  <p style="font-size:0.7em;color:var(--text2);line-height:1.8;">&ldquo;기술의 시대에 인간은 도구를 만드는 데 일생을 바치지만, 정작 그 도구가 우리에게 주는 <span style="color:var(--pmid);font-weight:600">'시간'</span>을 어떻게 쓸지는 잊어버렸습니다. 안식(Sabbath)은 기술을 멈추고 문명의 소음에서 벗어나 <span style="color:var(--purple);font-weight:700">존재 자체를 긍정</span>하는 시간입니다.&rdquo;</p>
+                </div>
+              </div>
+              <div style="flex:1;display:flex;flex-direction:column;padding-top:14px;">
+                <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px;">
+                  <span style="font-size:0.56em;font-weight:800;letter-spacing:0.07em;color:var(--purple);text-transform:uppercase;">한병철 &middot; Byung-Chul Han</span>
+                  <span style="font-family:'Courier New',monospace;font-size:0.48em;color:var(--text3);">/contemplation</span>
+                </div>
+                <div style="border-left:2px solid rgba(76,29,149,0.28);padding-left:12px;flex:1;">
+                  <p style="font-size:0.7em;color:var(--text2);line-height:1.8;">&ldquo;모든 것이 가속화되는 시대에 인간은 <span style="color:var(--pmid);font-weight:600">'머무름'</span>의 능력을 상실했습니다. AI가 모든 답을 내놓을 때, 인간은 비로소 아무것도 하지 않고 사유(Contemplation)할 수 있는 <span style="color:var(--purple);font-weight:700">자유</span>를 얻어야 합니다.&rdquo;</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ Q&A ══════════════════════════════════════════ -->
+      <section class="s-qa">
+        <div class="qa-big-title">Questions</div>
+        <div class="qa-list">
+          <div class="qa-item"><span class="qa-num">01</span><span class="qa-text">AI와 업무 효율: 매니저님 본인은 AI를 활용해 어떻게 업무 효율을 극대화하시나요?</span></div>
+          <div class="qa-item"><span class="qa-num">02</span><span class="qa-text">조직의 AX(AI Transformation): 업무 구조 자체를 재설계하지 않으면 성공하기 어렵다는 의견에 대해 어떻게 생각하시나요?</span></div>
+          <div class="qa-item"><span class="qa-num">03</span><span class="qa-text">데이터 기반의 지능형 조직: Jack Dorsey처럼 모든 데이터 흔적을 모아 '미니 AGI'를 구축하려는 시도를 어떻게 평가하시나요?</span></div>
+          <div class="qa-item"><span class="qa-num">04</span><span class="qa-text">연구실 환경: 협업 빈도가 낮고 개별 프로젝트 중심인 연구실에서 AI로 업무 효율을 높일 방안은?</span></div>
+          <div class="qa-item"><span class="qa-num">05</span><span class="qa-text">알고리즘 구현: AI가 매칭 알고리즘 구현에도 효과적으로 활용될 수 있을까요?</span></div>
+          <div class="qa-item"><span class="qa-num">06</span><span class="qa-text">AI 활용 트렌드: 타 기업이나 조직들은 실제 AI를 어떻게 활용하고 있나요?</span></div>
+          <div class="qa-item"><span class="qa-num">07</span><span class="qa-text">보안 및 기밀 유지: 외부 유출이 민감한 영역에서도 AI를 활용할 수 있는 방안이나 사례가 있나요?</span></div>
+          <div class="qa-item"><span class="qa-num">08</span><span class="qa-text">개인적 경험: AI 도입 후 본인의 작업 방식 중 가장 크게 달라진 점은 무엇인가요?</span></div>
+          <div class="qa-item"><span class="qa-num">09</span><span class="qa-text">도입 판단 기준: AI로 대체하기 좋은 작업의 기준은? 반대로 AI 도입이 효율을 떨어뜨린 사례도 있나요?</span></div>
+          <div class="qa-item"><span class="qa-num">10</span><span class="qa-text">프로젝트 관리: 소규모 인원이 다수 프로젝트를 병렬 진행하는 환경에서 AI로 소통 효율을 높일 수 있을까요?</span></div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.js"></script>
+  <script>
+    Reveal.on('slidechanged', event => {
+      document.querySelectorAll('.anim-in').forEach(el => el.classList.remove('anim-in'));
+      requestAnimationFrame(() => event.currentSlide.classList.add('anim-in'));
+    });
+    Reveal.on('ready', event => {
+      requestAnimationFrame(() => event.currentSlide.classList.add('anim-in'));
+    });
+    Reveal.initialize({
+      hash: true,
+      transition: "fade",
+      transitionSpeed: "fast",
+      controls: false,
+      progress: true,
+      center: false,
+      slideNumber: "c/t",
+      width: 1280,
+      height: 720,
+      margin: 0,
+    });
+  </script>
+</body>
+</html>
